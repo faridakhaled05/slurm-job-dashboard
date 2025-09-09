@@ -34,8 +34,18 @@ A modern, responsive web dashboard for monitoring and managing Slurm job queues 
 ### Backend (Flask API)
 - **Framework**: Flask 2.3.3 with CORS support
 - **Slurm Integration**: Direct communication with Slurm via Docker container
+- **Database**: Connects to SlurmDBD (Slurm's built-in accounting database) for job history
 - **API Endpoints**: RESTful API for job and cluster data
 - **Real-time Updates**: Server-Sent Events (SSE) for live data streaming
+
+### Database Architecture
+- **No Local Database**: The application does not use a local database for persistence
+- **SlurmDBD Integration**: All job history and accounting data comes from Slurm's built-in database
+- **Real-time Data**: Current job status and cluster information fetched live from Slurm
+- **Data Sources**:
+  - `squeue` - Current job queue and status
+  - `sinfo` - Cluster node information and availability
+  - `sacct` - Historical job data and accounting information
 
 ### Frontend (Vanilla JavaScript)
 - **Framework**: Pure JavaScript with Bootstrap 5
@@ -166,7 +176,7 @@ The dashboard expects a Slurm controller running in a Docker container named `sl
 
 - **Slurm Controller**: Manages job scheduling and resource allocation
 - **Compute Nodes**: Execute submitted jobs
-- **Database**: Stores job history and accounting data
+- **SlurmDBD**: Slurm's built-in accounting database for job history and statistics
 
 ### Quick Start with Docker
 
