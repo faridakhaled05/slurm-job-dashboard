@@ -1,0 +1,125 @@
+.badge.status-running {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.badge.status-pending {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.badge.status-completed {
+    background-color: #d1ecf1;
+    color: #0c5460;
+}
+
+.badge.status-failed {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.badge.status-cancelled {
+    background-color: #e2e3e5;
+    color: #383d41;
+}
+.badge.status-timeout {
+    background-color: #d68737;
+    color: #573506;
+}
+/* Status Cards */
+.status-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.status-card {
+    background: white;
+    padding: 20px;
+    padding-bottom: 50px;
+    border-radius: 12px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    transition: transform 0.3s ease;
+    position: relative;
+}
+
+.status-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.card-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: white;
+}
+
+.status-card:nth-child(1) .card-icon {
+    background: #f0bd22;
+}
+
+.status-card:nth-child(2) .card-icon {
+    background: #f0bd22;
+}
+
+.status-card:nth-child(3) .card-icon {
+    background: #f0bd22;
+}
+
+.status-card:nth-child(4) .card-icon {
+    background: #f0bd22;
+}
+
+.card-content h3 {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.card-content p {
+    font-size: 24px;
+    font-weight: 700;
+    color: #333;
+}
+
+/* Cluster info button styling */
+#viewClusterInfoBtn {
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+#viewClusterInfoBtn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+}
+
+/* Job modal styling
+#modalJobsBody .card {
+    border: 1px solid #dee2e6;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+#modalJobsBody .card-header {
+    border-bottom: 1px solid #dee2e6;
+    font-weight: 600;
+}
+
+#modalJobsBody .badge {
+    font-size: 0.875em;
+}
+
+#modalJobsBody code {
+    background-color: #f8f9fa;
+    padding: 0.2em 0.4em;
+    border-radius: 0.25rem;
+    font-size: 0.875em;
+} */

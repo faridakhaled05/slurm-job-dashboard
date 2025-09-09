@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job History - Slurm Dashboard</title>
+  
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+  <div class="container-fluid p-3">
+    <!-- Header -->
+    <header class="d-flex flex-column flex-md-row justify-content-between align-items-center text-white p-3 rounded-3 mb-4"
+    style="background-color: #676F61; font-family: 'Times New Roman', Times, serif, sans-serif">
+    <div class="d-flex flex-column">
+      <h1 class="mb-0 fw-bold" style="color: #FFD34E; font-size: 40px;">
+        BA - HPC
+      </h1>
+      <h4 class="text-ligh fw-semi-bold"><i class="fas fa-history me-2"></i>Job History</h4>
+    </div>
+      <div class="d-flex align-items-center gap-3">
+        <a href="index.html" class="btn btn-outline-light">
+          <i class="fas fa-arrow-left me-2"></i> Back to Dashboard
+        </a>
+        <button id="refreshHistoryBtn" class="btn btn-outline-light">
+          <i class="fas fa-sync-alt"></i> Refresh
+        </button>
+      </div>
+    </header>
+
+    <!-- Filters -->
+    <div class="border rounded-3 p-3 mb-3 bg-white">
+      <form class="row g-2 align-items-end">
+        <div class="col-auto">
+          <label for="filterDateRange" class="form-label mb-0">Date Range</label>
+          <select id="filterDateRange" class="form-select form-select-sm">
+            <option value="all">All time</option>
+            <option value="7">Last 7 days</option>
+            <option value="30">Last 30 days</option>
+            <option value="90">Last 90 days</option>
+          </select>
+        </div>
+        <div class="col-auto">
+          <label for="filterStatus" class="form-label mb-0">Status</label>
+          <select id="filterStatus" class="form-select form-select-sm">
+            <option value="">All Statuses</option>
+            <option value="completed">Completed</option>
+            <option value="failed">Failed</option>
+            <option value="cancelled">Cancelled</option>
+            <option value="timeout">Timeout</option>
+          </select>
+        </div>
+        <div class="col-auto">
+          <label for="filterUser" class="form-label mb-0">User</label>
+          <input type="text" id="filterUser" class="form-control form-control-sm" placeholder="Username">
+        </div>
+        <div class="col-auto">
+          <button id="applyFilters" type="button" class="btn btn-sm btn-primary">
+            Apply Filters
+          </button>
+        </div>
+        <div class="col-auto">
+          <button id="clearFilters" type="button" class="btn btn-sm btn-outline-secondary">
+            Clear
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Job History Table -->
+    <div class="table-responsive">
+      <table class="table table-hover align-middle bg-white rounded-3 shadow-sm">
+        <thead class="thead-light">
+          <tr>
+            <th scope="col" class="text-center text-muted">Job ID</th>
+            <th scope="col" class="text-center text-muted">Job Name</th>
+            <th scope="col" class="text-center text-muted">User</th>
+            <th scope="col" class="text-center text-muted">Status</th>
+            <th scope="col" class="text-center text-muted">Partition</th>
+            <th scope="col" class="text-center text-muted">Submit Time</th>
+            <th scope="col" class="text-center text-muted">End Time</th>
+            <th scope="col" class="text-center text-muted">Duration</th>
+            
+          </tr>
+        </thead>
+        <tbody id="historyTableBody">
+          <!-- Job history rows will be populated here -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Loading and No Data Indicators -->
+    <div id="loadingIndicator" class="text-center my-3 d-none">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+    </div>
+
+    <div id="noHistoryMessage" class="alert alert-info text-center d-none" role="alert">
+      <i class="fas fa-inbox"></i> No job history found.
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row mt-4 justify-content-between">
+      <div class="col-md-3">
+        <div class="card text-center">
+          <div class="card-body">
+            <h5 class="card-title text-primary" id="totalJobsCount">-</h5>
+            <p class="card-text">Total Jobs</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card text-center">
+          <div class="card-body">
+            <h5 class="card-title text-success" id="completedJobsCount">-</h5>
+            <p class="card-text">Completed</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card text-center">
+          <div class="card-body">
+            <h5 class="card-title text-danger" id="failedJobsCount">-</h5>
+            <p class="card-text">Failed</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card text-center">
+          <div class="card-body">
+            <h5 class="card-title text-warning" id="cancelledJobsCount">-</h5>
+            <p class="card-text">Cancelled</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 mt-3">
+        <div class="card text-center">
+          <div class="card-body">
+            <h5 class="card-title text-info" id="successRate">-</h5>
+            <p class="card-text">Success Rate</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="api.js"></script>
+  <script src="history.js"></script>
+</body>
+</html>
