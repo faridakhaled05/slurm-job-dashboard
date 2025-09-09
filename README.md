@@ -227,19 +227,6 @@ python job_generator.py
 ### Cluster Information
 - `GET /api/cluster_info` - Get cluster status and node information
 
-## 🎨 Customization
-
-### Styling
-The dashboard uses a custom color scheme defined in `styles.css`:
-- Primary: `#676F61` (Header background)
-- Accent: `#FFD34E` (Yellow highlights)
-- Status cards: Custom gradient backgrounds
-
-### Adding New Features
-1. **Backend**: Add new routes in `routes.py`
-2. **Frontend**: Extend JavaScript modules in the `frontend/` directory
-3. **Styling**: Update `styles.css` for new UI elements
-
 ## 🔍 Troubleshooting
 
 ### Common Issues
@@ -270,9 +257,6 @@ Enable debug mode by setting `FLASK_DEBUG=True` in your environment or `.env` fi
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
 
-## 📝 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
 
 ## 🙏 Acknowledgments
 
@@ -281,10 +265,5 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 - [Flask](https://flask.palletsprojects.com/) for the backend framework
 - [Slurm](https://slurm.schedmd.com/) for the job scheduler
 
-## 📞 Support
-
-For support, please open an issue in the GitHub repository or contact the development team.
-
----
 
 **Note**: This dashboard is designed to work with Slurm job schedulers. Ensure your Slurm installation is properly configured and accessible via Docker before using this application.
